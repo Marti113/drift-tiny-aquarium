@@ -46,6 +46,9 @@ class ShopScreen extends ConsumerWidget {
 
   Future<void> _buyDecoration(
       BuildContext context, WidgetRef ref, DecorationItem deco) async {
+    if (ref.read(gameNotifierProvider).ownedDecorationIds.contains(deco.id)) {
+      return;
+    }
     final notifier = ref.read(gameNotifierProvider.notifier);
     final bool success;
     if (deco.isPremium) {
