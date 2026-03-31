@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ui/screens/main_shell.dart';
 
 class DriftTinyAquariumApp extends StatelessWidget {
   const DriftTinyAquariumApp({super.key});
@@ -14,7 +15,7 @@ class DriftTinyAquariumApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const Scaffold(body: Center(child: Text('Drift: Tiny Aquarium'))),
+      home: const MainShell(),
     );
   }
 }
