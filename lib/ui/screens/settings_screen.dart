@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../services/ads_service.dart';
 import '../../state/providers.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -10,6 +11,20 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  final AdsService _adsService = AdsService();
+
+  @override
+  void initState() {
+    super.initState();
+    _adsService.initialize();
+  }
+
+  @override
+  void dispose() {
+    _adsService.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(gameNotifierProvider);
@@ -29,6 +44,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ? () => _showConvertDialog(context, maxPearls)
                   : null,
               child: const Text('Convert'),
+            ),
+          ),
+          const Divider(),
+          ListTile(
+            title: const Text('Watch Ad for Pearls'),
+            subtitle: const Text('Watch a short ad to earn 2 🫧'),
+            trailing: ElevatedButton(
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                await _adsService.showAd(
+                  onRewarded: (pearls) async {
+                    await ref
+                        .read(gameNotifierProvider.notifier)
+                        .addPearls(pearls);
+                    if (mounted) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text('You earned $pearls 🫧!')),
+                      );
+                    }
+                  },
+                );
+              },
+              child: const Text('Watch Ad'),
             ),
           ),
           const Divider(),
