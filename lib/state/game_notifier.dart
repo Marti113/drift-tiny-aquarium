@@ -82,16 +82,15 @@ class GameNotifier extends StateNotifier<GameState> {
   Future<bool> convertCoinsToPearls(int pearlAmount) async {
     final cost = pearlAmount * 100;
     if (state.goldCoins < cost) return false;
-    await _db.updateCoins(state.goldCoins - cost);
-    await _db.updatePearls(state.pearls + pearlAmount);
-    state = state.copyWith(
-      goldCoins: state.goldCoins - cost,
-      pearls: state.pearls + pearlAmount,
-    );
+    final newCoins = state.goldCoins - cost;
+    final newPearls = state.pearls + pearlAmount;
+    await _db.updateCoinsAndPearls(newCoins, newPearls);
+    state = state.copyWith(goldCoins: newCoins, pearls: newPearls);
     return true;
   }
 
   Future<void> addOwnedDecoration(String id) async {
+    if (state.ownedDecorationIds.contains(id)) return;
     await _db.addOwnedDecoration(id);
     state = state.copyWith(
         ownedDecorationIds: [...state.ownedDecorationIds, id]);

@@ -45,6 +45,13 @@ class AppDatabase extends _$AppDatabase {
         .write(PlayerStateTableCompanion(pearls: Value(amount)));
   }
 
+  Future<void> updateCoinsAndPearls(int coins, int pearls) async {
+    final state = await getPlayerState();
+    await (update(playerStateTable)..where((t) => t.id.equals(state.id)))
+        .write(PlayerStateTableCompanion(
+            goldCoins: Value(coins), pearls: Value(pearls)));
+  }
+
   Future<void> addOwnedDecoration(String id) async {
     await into(ownedDecorationsTable).insertOnConflictUpdate(
         OwnedDecorationsTableCompanion.insert(decorationId: id));
