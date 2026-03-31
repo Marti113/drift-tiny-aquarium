@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flame/game.dart';
 import '../data/static/decoration_data.dart';
 import '../data/database.dart';
@@ -36,9 +35,9 @@ class AquariumGame extends FlameGame {
   Future<void> _loadPlacedDecorations() async {
     final placed = await db.getPlacedDecorations();
     for (final p in placed) {
-      final item = allDecorations.firstWhere((d) => d.id == p.decorationId,
-          orElse: () => allDecorations.first);
-      _spawnDecoration(item, p.xPercent, p.yPercent);
+      final matches = allDecorations.where((d) => d.id == p.decorationId);
+      if (matches.isEmpty) continue; // skip stale/unknown decoration IDs
+      _spawnDecoration(matches.first, p.xPercent, p.yPercent);
     }
   }
 
