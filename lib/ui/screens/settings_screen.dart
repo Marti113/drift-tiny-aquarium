@@ -47,7 +47,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const ListTile(
             title: Text('Credits'),
             subtitle: Text(
-                'Built with Flutter + Flame\nArt: AI-generated (v1)'),
+                'Built with Flutter + Flame, Art: AI-generated (v1)'),
           ),
         ],
       ),
