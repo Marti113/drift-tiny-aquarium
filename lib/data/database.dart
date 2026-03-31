@@ -76,22 +76,12 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> recordSighting(String fishId) async {
-    final existing = await (select(fishSightingsTable)
-          ..where((t) => t.fishId.equals(fishId)))
-        .getSingleOrNull();
-
-    if (existing == null) {
-      await into(fishSightingsTable).insert(FishSightingsTableCompanion.insert(
-        fishId: fishId,
-        timesVisited: const Value(1),
-        discovered: const Value(true),
-      ));
-    } else {
-      await (update(fishSightingsTable)
-            ..where((t) => t.fishId.equals(fishId)))
-          .write(FishSightingsTableCompanion(
-              timesVisited: Value(existing.timesVisited + 1)));
-    }
+    await customStatement(
+      'INSERT INTO fish_sightings (fish_id, times_visited, discovered) '
+      'VALUES (?, 1, 1) '
+      'ON CONFLICT(fish_id) DO UPDATE SET times_visited = times_visited + 1, discovered = 1',
+      [fishId],
+    );
   }
 
   Future<List<FishSightingsTableData>> getAllSightings() {
