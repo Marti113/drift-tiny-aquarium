@@ -106,7 +106,7 @@ class AppDatabase extends _$AppDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'aqua_atsume.sqlite'));
+    final file = File(p.join(dbFolder.path, 'drift_tiny_aquarium.sqlite'));
     return NativeDatabase.createInBackground(file);
   });
 }

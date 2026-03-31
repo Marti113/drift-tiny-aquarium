@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aquarium_app/app.dart';
 
 void main() {
-  testWidgets('AquaAtsumeApp renders without throwing', (tester) async {
+  testWidgets('DriftTinyAquariumApp renders without throwing', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: AquaAtsumeApp()),
+      const ProviderScope(child: DriftTinyAquariumApp()),
     );
-    expect(find.byType(AquaAtsumeApp), findsOneWidget);
+    expect(find.byType(DriftTinyAquariumApp), findsOneWidget);
   });
 }
