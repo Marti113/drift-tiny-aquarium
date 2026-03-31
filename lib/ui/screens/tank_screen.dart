@@ -25,7 +25,8 @@ class _TankScreenState extends ConsumerState<TankScreen> {
         ref.read(albumNotifierProvider.notifier).recordSighting(fishId);
       },
       onFishTapped: (fishId) {
-        final fish = allFish.firstWhere((f) => f.id == fishId);
+        final fish = allFish.firstWhere((f) => f.id == fishId,
+            orElse: () => allFish.first);
         _showFishDialog(fish);
       },
       onDecorationTapped: (decorationId) {

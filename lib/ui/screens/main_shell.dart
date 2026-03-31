@@ -29,6 +29,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await ref.read(gameNotifierProvider.notifier).load();
+      if (!mounted) return;
       await ref.read(albumNotifierProvider.notifier).load();
     });
   }
