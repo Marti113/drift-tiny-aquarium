@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/static/decoration_data.dart';
+import '../../services/iap_service.dart';
 import '../../state/providers.dart';
 import '../widgets/decoration_card.dart';
 
@@ -33,15 +34,54 @@ class ShopScreen extends ConsumerWidget {
               ownedIds: state.ownedDecorationIds,
               onBuy: (deco) => _buyDecoration(context, ref, deco),
             ),
-            _DecorationGrid(
-              decorations: premiumDecos,
-              ownedIds: state.ownedDecorationIds,
-              onBuy: (deco) => _buyDecoration(context, ref, deco),
+            Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Pearl Packs',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      ...IapService.pearlPacks.map((pack) => ListTile(
+                            dense: true,
+                            leading:
+                                const Text('🫧', style: TextStyle(fontSize: 24)),
+                            title: Text(pack.label),
+                            subtitle: const Text('Tap to purchase'),
+                            onTap: () => _buyPearlPack(context, pack),
+                          )),
+                      const Divider(),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: _DecorationGrid(
+                    decorations: premiumDecos,
+                    ownedIds: state.ownedDecorationIds,
+                    onBuy: (deco) => _buyDecoration(context, ref, deco),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _buyPearlPack(BuildContext context, PearlPack pack) async {
+    final service = IapService();
+    await service.initialize((_) {}); // no-op grant — real grant handled via stream
+    try {
+      await service.buyPearls(pack.productId);
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Purchase unavailable: $e')));
+      }
+    }
   }
 
   Future<void> _buyDecoration(
