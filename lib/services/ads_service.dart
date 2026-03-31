@@ -9,7 +9,6 @@ class AdsService {
   bool _isLoading = false;
 
   Future<void> initialize() async {
-    await MobileAds.instance.initialize();
     await _loadAd();
   }
 
