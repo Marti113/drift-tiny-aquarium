@@ -161,7 +161,7 @@ const List<FishSpecies> allFish = [
     name: 'Manta Ray',
     funFact: 'Has the largest brain-to-body ratio of any fish.',
     spriteAsset: 'assets/fish/manta_ray.png',
-    attractedBy: ['sunken_ship', 'plant'],
+    attractedBy: ['sunken_ship'],
     isPremium: true,
     coinDropMin: 35,
     coinDropMax: 70,
