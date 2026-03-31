@@ -9,12 +9,12 @@ class AlbumScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final albumNotifier = ref.watch(albumNotifierProvider.notifier);
-    // Watch the list so we rebuild when sightings change
-    ref.watch(albumNotifierProvider);
+    // Watch state list — rebuilds when sightings change
+    final sightings = ref.watch(albumNotifierProvider);
+    final albumNotifier = ref.read(albumNotifierProvider.notifier);
 
     final discoveredCount =
-        allFish.where((f) => albumNotifier.isDiscovered(f.id)).length;
+        sightings.where((s) => s.discovered).length;
 
     return Scaffold(
       appBar: AppBar(
