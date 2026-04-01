@@ -39,7 +39,7 @@ const List<DecorationItem> allDecorations = [
     name: 'Kelp Plant',
     imageAsset: 'assets/decorations/plant.png',
     goldCoinPrice: 40,
-    attractedFishIds: ['angelfish', 'manta_ray', 'goldfish'],
+    attractedFishIds: ['angelfish', 'goldfish'],
   ),
   DecorationItem(
     id: 'seagrass',
