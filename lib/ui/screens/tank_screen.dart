@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../game/aquarium_game.dart';
 import '../../state/providers.dart';
 import '../../data/static/fish_data.dart';
+import '../../data/static/decoration_data.dart';
 
 class TankScreen extends ConsumerStatefulWidget {
   const TankScreen({super.key});
@@ -76,6 +77,57 @@ class _TankScreenState extends ConsumerState<TankScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return GameWidget(game: _game);
+    final state = ref.watch(gameNotifierProvider);
+    return Stack(
+      children: [
+        GameWidget(game: _game),
+        Positioned(
+          bottom: 16,
+          right: 16,
+          child: FloatingActionButton(
+            onPressed: () => _showInventorySheet(context, state.ownedDecorationIds,
+                state.placedDecorations.map((p) => p.decorationId).toList()),
+            child: const Icon(Icons.add),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showInventorySheet(BuildContext context, List<String> ownedIds,
+      List<String> placedIds) {
+    final unplaced = ownedIds.where((id) => !placedIds.contains(id)).toList();
+    if (unplaced.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('No decorations to place!')));
+      return;
+    }
+    showModalBottomSheet(
+      context: context,
+      builder: (_) => ListView(
+        shrinkWrap: true,
+        children: unplaced.map((id) {
+          final deco = allDecorations.firstWhere((d) => d.id == id);
+          return ListTile(
+            leading: Image.asset(deco.imageAsset, width: 32, height: 32,
+                errorBuilder: (_, __, ___) =>
+                    const Icon(Icons.water_outlined)),
+            title: Text(deco.name),
+            onTap: () {
+              Navigator.pop(context);
+              _placeDecoration(deco);
+            },
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Future<void> _placeDecoration(DecorationItem deco) async {
+    // Place at random position in the lower half of the tank
+    final x = 0.1 + (0.8 * (DateTime.now().millisecondsSinceEpoch % 100) / 100);
+    const y = 0.7;
+    await ref.read(gameNotifierProvider.notifier).placeDecoration(deco.id, x, y);
+    _game.addDecoration(deco, x, y);
   }
 }
