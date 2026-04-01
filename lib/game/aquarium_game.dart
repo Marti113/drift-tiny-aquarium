@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flame/game.dart';
 import '../data/static/decoration_data.dart';
 import '../data/database.dart';
@@ -14,6 +15,7 @@ class AquariumGame extends FlameGame {
   final FishAttractionService _attractionService = FishAttractionService();
   final Map<String, FishComponent> _activeFish = {};
   final Map<String, DecorationComponent> _activeDecorations = {};
+  final Random _random = Random();
 
   static const double _spawnInterval = 10.0;
   static const int _maxFish = 5;
@@ -89,5 +91,14 @@ class AquariumGame extends FlameGame {
     );
     _activeFish[toSpawn.id] = fish;
     add(fish);
+
+    // Schedule fish departure after 30–60 seconds
+    final stayDuration = 30 + _random.nextInt(31);
+    Future.delayed(Duration(seconds: stayDuration), () {
+      if (_activeFish.containsKey(toSpawn.id)) {
+        _activeFish.remove(toSpawn.id);
+        remove(fish);
+      }
+    });
   }
 }
